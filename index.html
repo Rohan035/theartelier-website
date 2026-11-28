@@ -145,9 +145,29 @@
           <h3 id="product-form-title">Add a product</h3>
           <label>Product name<input id="product-name" maxlength="100" required placeholder="e.g. Wildflower resin ring"></label>
           <label>Description<textarea id="product-description" maxlength="500" rows="3" placeholder="A few words about this piece…"></textarea></label>
-          <div class="form-two">
-            <label>Collection<select id="product-collection"><option value="Jewellery">Jewellery</option><option value="Paper art">Paper art</option></select></label>
-            <label>Category<select id="product-category" required></select></label>
+         <div class="form-two">
+            <label>
+              Collection
+              <select id="product-collection">
+                <option value="Jewellery">Jewellery</option>
+                <option value="Paper art">Paper art</option>
+              </select>
+            </label>
+          
+            <label>
+              Category
+              <select id="product-category" required></select>
+            </label>
+          </div>
+          
+          <div class="form-two" id="material-group">
+            <label>
+              Material
+              <select id="product-material">
+                <option value="Resin">Resin</option>
+                <option value="Wire">Wire</option>
+              </select>
+            </label>
           </div>
           <div class="form-two">
             <label>Price (optional)<input id="product-price" maxlength="40" placeholder="e.g. €18"></label>
