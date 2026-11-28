@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover handmade jewellery and paper art at theArtelier.co.">
+  <meta name="theme-color" content="#f8f5ef">
+  <title>theArtelier.co | Handmade with love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="announcement">A little art, a little love, made by hand</div>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#">theArtelier<span>.co</span></a>
+      <div class="nav-links">
+        <div class="nav-dropdown">
+          <button class="nav-link" type="button">Jewellery <span>⌄</span></button>
+          <div class="dropdown-menu">
+            <a href="#shop" data-filter="Resin">Resin jewellery</a>
+            <a href="#shop" data-filter="Wire">Wire jewellery</a>
+            <a href="#shop" data-filter="Rings">Rings</a>
+            <a href="#shop" data-filter="Pendants">Pendants</a>
+            <a href="#shop" data-filter="Earrings">Earrings</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-link" type="button">Paper art <span>⌄</span></button>
+          <div class="dropdown-menu">
+            <a href="#shop" data-filter="Bookmarks">Bookmarks</a>
+            <a href="#shop" data-filter="Postcards">Postcards</a>
+          </div>
+        </div>
+        <a class="nav-link" href="#story">Our story</a>
+      </div>
+      <div class="nav-actions">
+        <a class="small-button outline-button" href="#shop">Explore</a>
+        <button class="small-button" id="admin-open" type="button">Admin</button>
+      </div>
+      <button class="mobile-menu" id="mobile-menu" aria-label="Open menu" type="button">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Thoughtfully handmade · Beautifully unique</div>
+        <h1>Little things.<br><em>Made lovely.</em></h1>
+        <p>Discover handmade jewellery and paper creations, where every detail is crafted with imagination, patience and a personal touch.</p>
+        <a class="primary-button" href="#collections">Explore the collections</a>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1400&q=85" alt="Elegant handmade jewellery">
+        <div class="image-note">Made to make you smile.</div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="collections">
+      <div class="section-heading">
+        <div class="eyebrow">A world of handmade details</div>
+        <h2>Explore our collections</h2>
+        <p>Find something special, made with care.</p>
+      </div>
+      <div class="collection-grid">
+        <a class="collection-card" href="#shop" data-filter="Jewellery">
+          <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1100&q=85" alt="Handmade jewellery">
+          <span class="collection-caption"><small>RESIN & WIRE</small><strong>Jewellery</strong></span>
+        </a>
+        <a class="collection-card" href="#shop" data-filter="Paper art">
+          <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1100&q=85" alt="Paper art and stationery">
+          <span class="collection-caption"><small>BOOKMARKS & POSTCARDS</small><strong>Paper art</strong></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">The handmade edit</div>
+          <h2>Find your favourite</h2>
+          <p>Every piece has its own little story.</p>
+        </div>
+        <div class="shop-toolbar">
+          <div class="filter-list" id="filters" aria-label="Filter products">
+            <button class="filter active" data-filter="All">All pieces</button>
+            <button class="filter" data-filter="Resin">Resin</button>
+            <button class="filter" data-filter="Wire">Wire</button>
+            <button class="filter" data-filter="Rings">Rings</button>
+            <button class="filter" data-filter="Pendants">Pendants</button>
+            <button class="filter" data-filter="Earrings">Earrings</button>
+            <button class="filter" data-filter="Bookmarks">Bookmarks</button>
+            <button class="filter" data-filter="Postcards">Postcards</button>
+          </div>
+          <span class="store-status" id="store-status">Loading collection…</span>
+        </div>
+        <div class="product-grid" id="product-grid" aria-live="polite">
+          <div class="empty-state"><h3>Loading handmade pieces…</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section wrap" id="story">
+      <div class="eyebrow">A little about us</div>
+      <h2>Art is in the little details.</h2>
+      <p>At theArtelier.co, we believe handmade things carry a feeling that mass-produced pieces simply cannot. From delicate jewellery to thoughtful paper art, each creation is an invitation to celebrate colour, creativity and the beauty of the everyday.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><div class="footer-brand">theArtelier.co</div><p>Handmade with love. Created to be treasured.</p></div>
+      <div class="footer-links"><a href="#collections">COLLECTIONS</a><a href="#shop">SHOP</a><a href="#story">OUR STORY</a></div>
+    </div>
+    <div class="wrap copyright">© <span id="year"></span> THEARTELIER.CO · MADE WITH CARE</div>
+  </footer>
+
+  <!-- Private admin panel. Product changes are protected by Supabase Auth + database policies. -->
+  <div class="modal" id="admin-modal" aria-hidden="true">
+    <section class="admin-panel" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+      <div class="modal-heading">
+        <div><div class="eyebrow">Store management</div><h2 id="admin-title">Admin dashboard</h2></div>
+        <button class="close-button" id="admin-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="admin-notice" class="notice" role="status"></div>
+      <form id="login-form" class="admin-form">
+        <p class="form-intro">Sign in with your authorised store administrator account.</p>
+        <label>Email address<input type="email" id="login-email" autocomplete="username" required></label>
+        <label>Password<input type="password" id="login-password" autocomplete="current-password" required></label>
+        <button class="primary-button full-button" type="submit">Sign in</button>
+      </form>
+
+      <div id="dashboard" hidden>
+        <div class="dashboard-top">
+          <p id="admin-identity"></p>
+          <button class="text-button" id="logout-button" type="button">Sign out</button>
+        </div>
+        <form id="product-form" class="admin-form">
+          <input type="hidden" id="product-id">
+          <h3 id="product-form-title">Add a product</h3>
+          <label>Product name<input id="product-name" maxlength="100" required placeholder="e.g. Wildflower resin ring"></label>
+          <label>Description<textarea id="product-description" maxlength="500" rows="3" placeholder="A few words about this piece…"></textarea></label>
+          <div class="form-two">
+            <label>Collection<select id="product-collection"><option value="Jewellery">Jewellery</option><option value="Paper art">Paper art</option></select></label>
+            <label>Category<select id="product-category" required></select></label>
+          </div>
+          <div class="form-two">
+            <label>Price (optional)<input id="product-price" maxlength="40" placeholder="e.g. €18"></label>
+            <label>Product image<input id="product-image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          </div>
+          <p class="help-text">Use a JPG, PNG or WebP image up to 5 MB. When editing, leave the image blank to keep the current photo.</p>
+          <div class="form-actions"><button class="primary-button" type="submit" id="save-product">Publish product</button><button class="secondary-button" type="button" id="cancel-edit" hidden>Cancel edit</button></div>
+        </form>
+        <div class="admin-products"><h3>Published products</h3><div id="admin-product-list"></div></div>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
