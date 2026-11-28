@@ -219,8 +219,10 @@
     const name = $("product-name").value.trim();
     const collection = $("product-collection").value;
     const category = $("product-category").value;
-    const material = collection === "Jewellery" ? category.split(" ")[0] : null;
-    const simpleCategory = collection === "Jewellery" ? category.replace(`${material} `, "") : category;
+    const material = collection === "Jewellery"
+      ? $("product-material").value
+      : null;
+    const simpleCategory = category;
     const file = $("product-image").files[0];
     const existingId = $("product-id").value;
     if (file && (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024)) {
